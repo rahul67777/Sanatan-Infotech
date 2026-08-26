@@ -1,0 +1,53 @@
+<div class="product-card-wrapper" (click)="onCardClick()">
+    <!-- Image Box -->
+    <div class="card-img-container">
+        <img [src]="product.image" [alt]="localizedName" loading="lazy" />
+
+        <!-- Discount Badge -->
+        <div class="discount-tag" *ngIf="product.discountBadge">
+            {{ product.discountBadge }}
+        </div>
+
+        <!-- Custom Badge -->
+        <div class="custom-badge" *ngIf="localizedBadge">
+            {{ localizedBadge }}
+        </div>
+
+        <!-- Heart Wishlist Toggle -->
+        <button class="favorite-btn" [class.active]="isSaved()" (click)="toggleSave($event)" aria-label="Save product">
+            <ion-icon [name]="isSaved() ? 'heart' : 'heart-outline'"></ion-icon>
+        </button>
+
+        <!-- Rating Floating Tag -->
+        <div class="rating-tag">
+            <ion-icon name="star"></ion-icon>
+            <span>{{ product.rating }}</span>
+            <span class="reviews-count">({{ product.reviewsCount }})</span>
+        </div>
+    </div>
+
+    <!-- Content Box -->
+    <div class="card-content">
+        <div class="brand-row">
+            <span class="brand-name">{{ product.brand || 'Sanatan' }}</span>
+            <span class="stock-badge" [class.in-stock]="product.inStock">
+                {{ product.inStock ? langService.t('store.inStock') : langService.t('store.preOrder') }}
+            </span>
+        </div>
+
+        <h3 class="product-title">{{ localizedName }}</h3>
+
+        <div class="price-action-row">
+            <div class="price-box">
+                <span class="current-price">₹{{ product.price.toLocaleString('en-IN') }}</span>
+                <span class="original-price" *ngIf="product.originalPrice">₹{{
+                    product.originalPrice.toLocaleString('en-IN') }}</span>
+            </div>
+
+            <button class="enquire-btn" (click)="openEnquiry($event)">
+                <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
+                <span>{{ langService.t('store.quickEnquire') }}</span>
+            </button>
+        </div>
+    </div>
+</div>

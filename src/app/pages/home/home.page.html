@@ -1,0 +1,228 @@
+<app-header></app-header>
+
+<ion-content class="home-content">
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="hero-card">
+            <div class="hero-badge">
+                <ion-icon name="sparkles-outline"></ion-icon>
+                <span>Khargone's Trusted Digital Powerhouse</span>
+            </div>
+
+            <h1 class="hero-title">{{ langService.t('home.heroTitle') }}</h1>
+            <p class="hero-sub">{{ langService.t('home.heroSubtitle') }}</p>
+
+            <div class="hero-actions">
+                <button class="btn-primary" (click)="navigateToStore('all')">
+                    <span>{{ langService.t('home.exploreStore') }}</span>
+                    <ion-icon name="arrow-forward-outline"></ion-icon>
+                </button>
+
+                <button class="btn-secondary" (click)="navigateToServices()">
+                    <span>{{ langService.t('home.bookSupport') }}</span>
+                </button>
+            </div>
+
+            <!-- Hero Metrics Strip -->
+            <div class="hero-metrics">
+                <div class="metric-item">
+                    <span class="m-val">100%</span>
+                    <span class="m-lbl">Genuine Parts</span>
+                </div>
+                <div class="metric-divider"></div>
+                <div class="metric-item">
+                    <span class="m-val">10k+</span>
+                    <span class="m-lbl">Happy Clients</span>
+                </div>
+                <div class="metric-divider"></div>
+                <div class="metric-item">
+                    <span class="m-val">On-Site</span>
+                    <span class="m-lbl">Khargone Support</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Action Shortcuts -->
+    <div class="section-container">
+        <div class="section-head">
+            <h2 class="section-title">{{ langService.t('home.quickServices') }}</h2>
+        </div>
+
+        <div class="quick-actions-grid">
+            <div class="qa-item" (click)="navigateToStore('laptops')">
+                <div class="qa-icon laptop">
+                    <ion-icon name="laptop-outline"></ion-icon>
+                </div>
+                <span class="qa-label">Laptops & PCs</span>
+            </div>
+
+            <div class="qa-item" (click)="navigateToStore('cctv')">
+                <div class="qa-icon cctv">
+                    <ion-icon name="videocam-outline"></ion-icon>
+                </div>
+                <span class="qa-label">CCTV Security</span>
+            </div>
+
+            <div class="qa-item" (click)="navigateToStore('printers')">
+                <div class="qa-icon printer">
+                    <ion-icon name="print-outline"></ion-icon>
+                </div>
+                <span class="qa-label">Printer Care</span>
+            </div>
+
+            <div class="qa-item" (click)="navigateToServices()">
+                <div class="qa-icon repair">
+                    <ion-icon name="desktop-outline"></ion-icon>
+                </div>
+                <span class="qa-label">Book Repair</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popular Categories Slider/Grid -->
+    <div class="section-container">
+        <div class="section-head">
+            <h2 class="section-title">{{ langService.t('home.popularCategories') }}</h2>
+            <button class="view-all-btn" (click)="navigateToStore('all')">
+                <span>{{ langService.t('home.viewAll') }}</span>
+                <ion-icon name="arrow-forward-outline"></ion-icon>
+            </button>
+        </div>
+
+        <div class="categories-scroll-row no-scrollbar">
+            <div class="cat-chip" *ngFor="let cat of categories" (click)="navigateToStore(cat.id)">
+                <div class="cat-icon-wrapper">
+                    <ion-icon [name]="cat.icon"></ion-icon>
+                </div>
+                <span class="cat-name">{{ langService.t(cat.nameKey) }}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Featured Products Section -->
+    <div class="section-container">
+        <div class="section-head">
+            <div class="title-with-badge">
+                <h2 class="section-title">{{ langService.t('home.featuredProducts') }}</h2>
+                <span class="hot-badge">
+                    <ion-icon name="flame-outline"></ion-icon>
+                    HOT
+                </span>
+            </div>
+            <button class="view-all-btn" (click)="navigateToStore('all')">
+                <span>{{ langService.t('home.viewAll') }}</span>
+                <ion-icon name="arrow-forward-outline"></ion-icon>
+            </button>
+        </div>
+
+        <div class="products-grid">
+            <app-product-card *ngFor="let prod of productService.featuredProducts()" [product]="prod"
+                (viewDetails)="openProductModal($event)">
+            </app-product-card>
+        </div>
+    </div>
+
+    <!-- Special Offers Banner -->
+    <div class="section-container">
+        <div class="offer-banner-card">
+            <div class="offer-content">
+                <span class="offer-tag">{{ langService.t('home.latestOffers') }}</span>
+                <h3>Upgrade Your Home & Shop CCTV Security Today!</h3>
+                <p>Get up to 23% OFF on 4 Camera & 8 Camera HD Surveillance Packages with free cabling & doorstep setup
+                    in Khargone.</p>
+
+                <button class="banner-cta" (click)="navigateToStore('cctv')">
+                    <span>Claim Offer</span>
+                    <ion-icon name="arrow-forward-outline"></ion-icon>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Highlighted Technical Services Section -->
+    <div class="section-container">
+        <div class="section-head">
+            <h2 class="section-title">{{ langService.t('services.title') }}</h2>
+            <button class="view-all-btn" (click)="navigateToServices()">
+                <span>{{ langService.t('home.viewAll') }}</span>
+                <ion-icon name="arrow-forward-outline"></ion-icon>
+            </button>
+        </div>
+
+        <div class="services-list-wrapper">
+            <app-service-card *ngFor="let srv of servicesService.popularServices()" [serviceItem]="srv">
+            </app-service-card>
+        </div>
+    </div>
+
+    <!-- Why Choose Us / Trust Pillars -->
+    <div class="section-container">
+        <div class="trust-container">
+            <div class="trust-head">
+                <h2>{{ langService.t('home.trustTitle') }}</h2>
+                <p>{{ langService.t('home.trustSubtitle') }}</p>
+            </div>
+
+            <div class="trust-grid">
+                <div class="trust-card">
+                    <div class="t-icon">
+                        <ion-icon name="ribbon-outline"></ion-icon>
+                    </div>
+                    <h4>{{ langService.t('home.trustPoint1') }}</h4>
+                    <p>{{ langService.t('home.trustPoint1Sub') }}</p>
+                </div>
+
+                <div class="trust-card">
+                    <div class="t-icon">
+                        <ion-icon name="headset-outline"></ion-icon>
+                    </div>
+                    <h4>{{ langService.t('home.trustPoint2') }}</h4>
+                    <p>{{ langService.t('home.trustPoint2Sub') }}</p>
+                </div>
+
+                <div class="trust-card">
+                    <div class="t-icon">
+                        <ion-icon name="pricetag-outline"></ion-icon>
+                    </div>
+                    <h4>{{ langService.t('home.trustPoint3') }}</h4>
+                    <p>{{ langService.t('home.trustPoint3Sub') }}</p>
+                </div>
+
+                <div class="trust-card">
+                    <div class="t-icon">
+                        <ion-icon name="checkmark-done-circle-outline"></ion-icon>
+                    </div>
+                    <h4>{{ langService.t('home.trustPoint4') }}</h4>
+                    <p>{{ langService.t('home.trustPoint4Sub') }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Khargone Store Location Contact Banner -->
+    <div class="section-container">
+        <div class="location-banner">
+            <div class="lb-head">
+                <h3>{{ langService.t('home.contactBannerTitle') }}</h3>
+                <p>{{ langService.t('home.contactBannerSub') }}</p>
+            </div>
+
+            <div class="address-box">
+                <span class="addr-title">Sanatan Infotech Store Location:</span>
+                <p class="addr-text">{{ langService.t('brand.fullAddress') }}</p>
+            </div>
+
+            <div class="lb-actions">
+                <button class="lb-call" (click)="callStore()">
+                    <ion-icon name="call-outline"></ion-icon>
+                    <span>{{ langService.t('home.callNow') }}</span>
+                </button>
+
+                <button class="lb-enquire" (click)="openGeneralEnquiry()">
+                    <span>Instant Quote</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</ion-content>

@@ -1,0 +1,45 @@
+<div class="service-card">
+    <div class="card-header">
+        <div class="icon-box">
+            <ion-icon [name]="serviceItem.icon"></ion-icon>
+        </div>
+
+        <div class="header-content">
+            <div class="badge-row">
+                <span class="category-badge">{{ serviceItem.badge?.[langService.currentLang()] || serviceItem.badge?.en
+                    || 'Sanatan Tech' }}</span>
+                <div class="turnaround-pill">
+                    <ion-icon name="time-outline"></ion-icon>
+                    <span>{{ localizedTime }}</span>
+                </div>
+            </div>
+            <h3 class="service-title">{{ localizedTitle }}</h3>
+        </div>
+
+        <!-- Wishlist toggle -->
+        <button class="favorite-btn" [class.active]="isSaved()" (click)="toggleSave($event)">
+            <ion-icon [name]="isSaved() ? 'heart' : 'heart-outline'"></ion-icon>
+        </button>
+    </div>
+
+    <p class="service-desc">{{ localizedDesc }}</p>
+
+    <div class="features-list">
+        <div class="feature-item" *ngFor="let feat of localizedFeatures">
+            <ion-icon name="checkmark-circle"></ion-icon>
+            <span>{{ feat }}</span>
+        </div>
+    </div>
+
+    <div class="card-footer">
+        <div class="location-badge">
+            <ion-icon name="shield-checkmark-outline"></ion-icon>
+            <span>{{ langService.t('services.onsiteVisit') }}</span>
+        </div>
+
+        <button class="book-btn" (click)="openEnquiry($event)">
+            <ion-icon name="calendar-outline"></ion-icon>
+            <span>{{ langService.t('services.bookService') }}</span>
+        </button>
+    </div>
+</div>

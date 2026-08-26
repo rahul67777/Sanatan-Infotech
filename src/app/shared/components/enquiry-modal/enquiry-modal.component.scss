@@ -1,0 +1,249 @@
+:host {
+    display: block;
+    pointer-events: none;
+}
+
+.modal-backdrop {
+    pointer-events: auto;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    z-index: 9999;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    /* Do not place the sheet or its actions under the system home indicator. */
+    padding: 0 0 var(--ion-safe-area-bottom, env(safe-area-inset-bottom, 0px));
+
+    @media (min-width: 576px) {
+        align-items: center;
+        padding: 20px;
+    }
+}
+
+.enquiry-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 500px;
+    border-top-left-radius: 28px;
+    border-top-right-radius: 28px;
+    padding: 24px;
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-height: 90vh;
+    overflow-y: auto;
+
+    @media (min-width: 576px) {
+        border-radius: 28px;
+    }
+}
+
+.modal-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+
+    h3 {
+        font-size: 18px;
+        font-weight: 800;
+        color: #0f172a;
+        margin: 0 0 4px 0;
+    }
+
+    p {
+        font-size: 12px;
+        color: #64748b;
+        margin: 0;
+        line-height: 1.4;
+    }
+}
+
+.close-icon-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    font-size: 18px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.active-item-preview {
+    background: #f8fafc;
+    border-radius: 14px;
+    padding: 10px 12px;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    .item-thumb {
+        width: 48px;
+        height: 48px;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #ffffff;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        &.service-thumb {
+            background: #0f172a;
+            color: #00d2ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+    }
+
+    .item-info {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+
+        .type-tag {
+            font-size: 9px;
+            font-weight: 800;
+            color: #0284c7;
+            letter-spacing: 0.5px;
+        }
+
+        .item-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .item-price {
+            font-size: 12px;
+            font-weight: 700;
+            color: #10b981;
+        }
+    }
+}
+
+.form-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    label {
+        font-size: 12px;
+        font-weight: 700;
+        color: #334155;
+    }
+}
+
+.input-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 10px 14px;
+
+    ion-icon {
+        color: #64748b;
+        font-size: 18px;
+        flex-shrink: 0;
+    }
+
+    input,
+    textarea {
+        border: none;
+        background: transparent;
+        width: 100%;
+        outline: none;
+        font-family: inherit;
+        font-size: 13px;
+        color: #0f172a;
+        resize: none;
+
+        &::placeholder {
+            color: #94a3b8;
+        }
+    }
+
+    &.textarea-field {
+        align-items: flex-start;
+        padding-top: 10px;
+    }
+
+    &:focus-within {
+        border-color: #0284c7;
+        background: #ffffff;
+        box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+}
+
+.modal-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.call-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    border-radius: 14px;
+    padding: 12px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+
+    ion-icon {
+        color: #0284c7;
+        font-size: 18px;
+    }
+}
+
+.whatsapp-btn {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 14px;
+    padding: 12px 18px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+
+    ion-icon {
+        font-size: 20px;
+    }
+}

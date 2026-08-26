@@ -1,0 +1,73 @@
+<app-header></app-header>
+
+<ion-content class="services-content">
+    <!-- Page Header -->
+    <div class="services-header-box">
+        <div class="head-titles">
+            <div class="verified-pill">
+                <ion-icon name="shield-checkmark-outline"></ion-icon>
+                <span>Certified Technicians in Khargone</span>
+            </div>
+            <h1>{{ langService.t('services.title') }}</h1>
+            <p>{{ langService.t('services.subtitle') }}</p>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="filter-pills-row no-scrollbar">
+            <button class="f-pill" *ngFor="let cat of categories" [class.active]="activeFilter() === cat.id"
+                (click)="setFilter(cat.id)">
+                <ion-icon [name]="cat.icon"></ion-icon>
+                <span>{{ cat.label }}</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Services Grid -->
+    <div class="services-container">
+        <div class="services-grid">
+            <app-service-card *ngFor="let srv of filteredServices()" [serviceItem]="srv">
+            </app-service-card>
+        </div>
+    </div>
+
+    <!-- Partner / Trust Section -->
+    <div class="partner-section">
+        <div class="partner-card">
+            <div class="partner-head">
+                <h2>{{ langService.t('services.whyPartner') }}</h2>
+                <p>{{ langService.t('services.whyPartnerDesc') }}</p>
+            </div>
+
+            <div class="partner-points">
+                <div class="pp-item">
+                    <ion-icon name="checkmark-circle"></ion-icon>
+                    <span>Doorstep Technician Visits in Khargone city & nearby areas</span>
+                </div>
+                <div class="pp-item">
+                    <ion-icon name="checkmark-circle"></ion-icon>
+                    <span>100% Genuine Branded Replacement Spares with Warranty</span>
+                </div>
+                <div class="pp-item">
+                    <ion-icon name="checkmark-circle"></ion-icon>
+                    <span>Transparent Repair Estimates before work begins</span>
+                </div>
+                <div class="pp-item">
+                    <ion-icon name="checkmark-circle"></ion-icon>
+                    <span>Same-Day Emergency Onsite Assistance for Businesses</span>
+                </div>
+            </div>
+
+            <div class="partner-actions">
+                <button class="call-btn" (click)="callStore()">
+                    <ion-icon name="call-outline"></ion-icon>
+                    <span>Direct Phone Call</span>
+                </button>
+
+                <button class="wa-btn" (click)="openGeneralEnquiry()">
+                    <ion-icon name="logo-whatsapp"></ion-icon>
+                    <span>WhatsApp Consultation</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</ion-content>

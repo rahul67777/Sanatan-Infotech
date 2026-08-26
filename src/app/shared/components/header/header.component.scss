@@ -1,0 +1,224 @@
+:host {
+    display: block;
+    width: 100%;
+    flex-shrink: 0;
+}
+
+.header-container {
+    position: relative;
+    z-index: 100;
+    background: #ffffff;
+}
+
+.header-toolbar {
+    --padding-start: 16px;
+    --padding-end: 16px;
+    /* Keep the toolbar below a transparent/edge-to-edge status bar. */
+    --padding-top: calc(8px + var(--ion-safe-area-top, env(safe-area-inset-top, 0px)));
+    --padding-bottom: 8px;
+    --background: #ffffff;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.brand-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0 16px;
+    gap: 12px;
+}
+
+.brand-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.logo-wrapper {
+    position: relative;
+    width: 42px;
+    height: 42px;
+}
+
+.logo-icon {
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0284c7 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+
+    .logo-letter {
+        color: #ffffff;
+        font-weight: 800;
+        font-size: 22px;
+        letter-spacing: -0.5px;
+        font-family: var(--app-font-family);
+    }
+}
+
+.verify-badge {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    background: #10b981;
+    color: #ffffff;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    border: 2px solid #ffffff;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+
+    .brand-title {
+        font-size: 17px;
+        font-weight: 700;
+        color: #0f172a;
+        letter-spacing: -0.3px;
+        line-height: 1.2;
+    }
+
+    .location-tag {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 11px;
+        font-weight: 500;
+        color: #0284c7;
+        margin-top: 2px;
+
+        ion-icon {
+            font-size: 12px;
+        }
+    }
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.lang-toggle-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    border: 1px solid #cbd5e1;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #0f172a;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    ion-icon {
+        font-size: 14px;
+        color: #0284c7;
+    }
+
+    &:hover,
+    &:active {
+        background: #e2e8f0;
+        transform: scale(0.96);
+    }
+}
+
+.icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 18px;
+
+    &.call-btn {
+        background: rgba(2, 132, 199, 0.1);
+        color: #0284c7;
+
+        &:active {
+            transform: scale(0.9);
+        }
+    }
+
+    &.wa-btn {
+        background: rgba(16, 185, 129, 0.12);
+        color: #10b981;
+
+        &:active {
+            transform: scale(0.9);
+        }
+    }
+}
+
+/* Keep every header action available on narrow phones without clipping either edge. */
+@media (max-width: 420px) {
+    .header-toolbar {
+        --padding-start: 0;
+        --padding-end: 0;
+    }
+
+    .brand-bar {
+        padding: 0 12px;
+        gap: 8px;
+    }
+
+    .brand-info {
+        gap: 8px;
+    }
+
+    .logo-wrapper {
+        width: 36px;
+        height: 36px;
+    }
+
+    .logo-icon .logo-letter {
+        font-size: 19px;
+    }
+
+    .brand-text .brand-title {
+        font-size: 15px;
+    }
+
+    .brand-text .location-tag {
+        font-size: 10px;
+    }
+
+    .header-actions {
+        gap: 6px;
+    }
+
+    .lang-toggle-btn {
+        width: 34px;
+        height: 34px;
+        justify-content: center;
+        padding: 0;
+    }
+
+    .lang-toggle-btn .lang-text {
+        display: none;
+    }
+
+    .icon-btn {
+        width: 34px;
+        height: 34px;
+    }
+}

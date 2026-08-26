@@ -1,0 +1,69 @@
+<app-header></app-header>
+
+<ion-content class="store-content">
+    <!-- Search & Title Bar -->
+    <div class="store-header-box">
+        <div class="head-titles">
+            <h1>{{ langService.t('store.title') }}</h1>
+            <p>{{ langService.t('store.subtitle') }}</p>
+        </div>
+
+        <!-- Search Input Field -->
+        <div class="search-bar-wrapper">
+            <ion-icon name="search-outline" class="search-icon"></ion-icon>
+            <input type="text" [ngModel]="searchQuery()" (ngModelChange)="searchQuery.set($event)"
+                [placeholder]="langService.t('store.searchPlaceholder')" />
+            <button class="clear-search-btn" *ngIf="searchQuery()" (click)="clearSearch()">
+                <ion-icon name="close-circle-outline"></ion-icon>
+            </button>
+        </div>
+
+        <!-- Category Pill Filter Row -->
+        <div class="category-pills-row no-scrollbar">
+            <button class="cat-pill" *ngFor="let cat of categories" [class.active]="selectedCategory() === cat.id"
+                (click)="selectCategory(cat.id)">
+                <ion-icon [name]="cat.icon"></ion-icon>
+                <span>{{ langService.t(cat.nameKey) }}</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Store Controls Bar (Count & Sort) -->
+    <div class="controls-bar">
+        <span class="results-count">
+            Showing <strong>{{ filteredProducts().length }}</strong> products
+        </span>
+
+        <div class="sort-selector">
+            <ion-icon name="filter-outline"></ion-icon>
+            <select [ngModel]="selectedSort()" (ngModelChange)="selectedSort.set($event)">
+                <option value="default">Featured</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="rating">Top Rated</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="products-container" *ngIf="filteredProducts().length > 0">
+        <div class="products-grid">
+            <app-product-card *ngFor="let prod of filteredProducts()" [product]="prod"
+                (viewDetails)="openProductModal($event)">
+            </app-product-card>
+        </div>
+    </div>
+
+    <!-- Empty Search Results State -->
+    <div class="empty-state-card animate-fade-in" *ngIf="filteredProducts().length === 0">
+        <div class="empty-icon-wrapper">
+            <ion-icon name="search-outline"></ion-icon>
+        </div>
+        <h3>{{ langService.t('store.noResults') }}</h3>
+        <p>{{ langService.t('store.noResultsSub') }}</p>
+        <button class="reset-btn" (click)="resetFilters()">
+            <ion-icon name="refresh-outline"></ion-icon>
+            <span>{{ langService.t('store.resetFilters') }}</span>
+        </button>
+    </div>
+</ion-content>

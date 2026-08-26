@@ -1,0 +1,89 @@
+<div class="modal-backdrop" *ngIf="enquiryService.isOpen()" (click)="closeModal()">
+    <div class="enquiry-card animate-fade-in" (click)="$event.stopPropagation()">
+        <!-- Header -->
+        <div class="modal-head">
+            <div class="head-title">
+                <h3>{{ langService.t('enquiry.title') }}</h3>
+                <p>{{ langService.t('enquiry.subtitle') }}</p>
+            </div>
+            <button class="close-icon-btn" (click)="closeModal()">
+                <ion-icon name="close-outline"></ion-icon>
+            </button>
+        </div>
+
+        <!-- Active Item Preview -->
+        <div class="active-item-preview" *ngIf="enquiryService.activeProduct() as prod">
+            <div class="item-thumb">
+                <img [src]="prod.image" [alt]="prod.name.en" />
+            </div>
+            <div class="item-info">
+                <span class="type-tag">PRODUCT ENQUIRY</span>
+                <h4 class="item-name">{{ prod.name[langService.currentLang()] || prod.name.en }}</h4>
+                <span class="item-price">₹{{ prod.price.toLocaleString('en-IN') }}</span>
+            </div>
+        </div>
+
+        <div class="active-item-preview" *ngIf="enquiryService.activeService() as srv">
+            <div class="item-thumb service-thumb">
+                <ion-icon [name]="srv.icon"></ion-icon>
+            </div>
+            <div class="item-info">
+                <span class="type-tag">SERVICE BOOKING</span>
+                <h4 class="item-name">{{ srv.title[langService.currentLang()] || srv.title.en }}</h4>
+                <span class="item-price">{{ srv.turnaroundTime[langService.currentLang()] || srv.turnaroundTime.en
+                    }}</span>
+            </div>
+        </div>
+
+        <!-- Form Inputs -->
+        <div class="form-body">
+            <div class="input-group">
+                <label>{{ langService.t('enquiry.nameLabel') }}</label>
+                <div class="input-field">
+                    <ion-icon name="person-outline"></ion-icon>
+                    <input type="text" [(ngModel)]="customerName"
+                        [placeholder]="langService.t('enquiry.namePlaceholder')" />
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>{{ langService.t('enquiry.phoneLabel') }}</label>
+                <div class="input-field">
+                    <ion-icon name="phone-portrait-outline"></ion-icon>
+                    <input type="tel" [(ngModel)]="phone" [placeholder]="langService.t('enquiry.phonePlaceholder')" />
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>{{ langService.t('enquiry.locationLabel') }}</label>
+                <div class="input-field">
+                    <ion-icon name="location-outline"></ion-icon>
+                    <input type="text" [(ngModel)]="location"
+                        [placeholder]="langService.t('enquiry.locationPlaceholder')" />
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>{{ langService.t('enquiry.notesLabel') }}</label>
+                <div class="input-field textarea-field">
+                    <ion-icon name="document-text-outline"></ion-icon>
+                    <textarea rows="2" [(ngModel)]="notes"
+                        [placeholder]="langService.t('enquiry.notesPlaceholder')"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="modal-actions">
+            <button class="call-btn" (click)="callStore()">
+                <ion-icon name="call-outline"></ion-icon>
+                <span>Call</span>
+            </button>
+
+            <button class="whatsapp-btn" (click)="submitWhatsapp()">
+                <ion-icon name="logo-whatsapp"></ion-icon>
+                <span>{{ langService.t('enquiry.submitWhatsapp') }}</span>
+            </button>
+        </div>
+    </div>
+</div>

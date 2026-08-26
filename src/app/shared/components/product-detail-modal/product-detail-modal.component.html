@@ -1,0 +1,99 @@
+<ion-header class="ion-no-border">
+    <ion-toolbar class="modal-toolbar">
+        <ion-title>{{ langService.t('store.itemDetails') }}</ion-title>
+        <ion-buttons slot="end">
+            <ion-button (click)="closeModal()" class="close-btn">
+                <ion-icon name="close-outline"></ion-icon>
+            </ion-button>
+        </ion-buttons>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content class="modal-content">
+    <div class="product-detail-container">
+        <!-- Hero Image Container -->
+        <div class="hero-image-box">
+            <img [src]="product.image" [alt]="localizedName" />
+
+            <div class="discount-pill" *ngIf="product.discountBadge">
+                {{ product.discountBadge }}
+            </div>
+
+            <button class="save-floating-btn" [class.active]="isSaved()" (click)="toggleSave()">
+                <ion-icon [name]="isSaved() ? 'heart' : 'heart-outline'"></ion-icon>
+            </button>
+        </div>
+
+        <!-- Details Wrapper -->
+        <div class="details-body">
+            <div class="meta-row">
+                <span class="brand-tag">{{ product.brand || 'Sanatan Infotech' }}</span>
+                <div class="rating-badge">
+                    <ion-icon name="star"></ion-icon>
+                    <span>{{ product.rating }}</span>
+                    <span class="count">({{ product.reviewsCount }} {{ langService.t('store.reviews') }})</span>
+                </div>
+            </div>
+
+            <h1 class="detail-title">{{ localizedName }}</h1>
+
+            <!-- Price Box -->
+            <div class="price-card">
+                <div class="price-left">
+                    <span class="mrp-label">Special Offer Price</span>
+                    <div class="prices">
+                        <span class="price-val">₹{{ product.price.toLocaleString('en-IN') }}</span>
+                        <span class="original-val" *ngIf="product.originalPrice">₹{{
+                            product.originalPrice.toLocaleString('en-IN') }}</span>
+                    </div>
+                </div>
+                <div class="stock-pill" [class.available]="product.inStock">
+                    <ion-icon name="shield-checkmark-outline"></ion-icon>
+                    <span>{{ product.inStock ? langService.t('store.inStock') : langService.t('store.preOrder')
+                        }}</span>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <div class="section-box">
+                <h3 class="section-title">Overview</h3>
+                <p class="desc-text">{{ localizedDesc }}</p>
+            </div>
+
+            <!-- Specs List -->
+            <div class="section-box">
+                <h3 class="section-title">{{ langService.t('store.specifications') }}</h3>
+                <div class="specs-grid">
+                    <div class="spec-row" *ngFor="let spec of localizedSpecs">
+                        <ion-icon name="checkmark-circle-outline"></ion-icon>
+                        <span>{{ spec }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Warranty Card -->
+            <div class="warranty-card">
+                <div class="warranty-icon">
+                    <ion-icon name="trophy-outline"></ion-icon>
+                </div>
+                <div class="warranty-info">
+                    <h4>{{ langService.t('store.warrantyInfo') }}</h4>
+                    <p>{{ localizedWarranty }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</ion-content>
+
+<!-- Bottom Sticky Action Bar -->
+<div class="sticky-footer-bar">
+    <button class="call-outline-btn" (click)="callStore()">
+        <ion-icon name="call-outline"></ion-icon>
+        <span>{{ langService.t('header.callUs') }}</span>
+    </button>
+
+    <button class="whatsapp-cta-btn" (click)="openEnquiry()">
+        <ion-icon name="logo-whatsapp"></ion-icon>
+        <span>{{ langService.t('store.quickEnquire') }}</span>
+    </button>
+</div>

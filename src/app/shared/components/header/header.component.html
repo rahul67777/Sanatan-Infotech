@@ -1,0 +1,44 @@
+<ion-header class="ion-no-border header-container">
+    <ion-toolbar class="header-toolbar">
+        <div class="brand-bar">
+            <div class="brand-info">
+                <div class="logo-wrapper">
+                    <div class="logo-icon">
+                        <span class="logo-letter">S</span>
+                    </div>
+                    <div class="verify-badge">
+                        <ion-icon name="shield-checkmark-outline"></ion-icon>
+                    </div>
+                </div>
+
+                <div class="brand-text">
+                    <div class="brand-row">
+                        <span class="brand-title">{{ langService.t('brand.name') }}</span>
+                    </div>
+                    <div class="location-tag">
+                        <ion-icon name="location-outline"></ion-icon>
+                        <span>{{ langService.t('brand.location') }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <!-- Language Switcher Pill -->
+                <button class="lang-toggle-btn" (click)="toggleLang()" title="Switch Language">
+                    <ion-icon name="globe-outline"></ion-icon>
+                    <span class="lang-text">{{ langService.currentLang() === 'en' ? 'हिन्दी' : 'English' }}</span>
+                </button>
+
+                <!-- Quick Call Button -->
+                <button class="icon-btn call-btn" (click)="callStore()" title="Call Store">
+                    <ion-icon name="call-outline"></ion-icon>
+                </button>
+
+                <!-- Quick WhatsApp Button -->
+                <button class="icon-btn wa-btn" (click)="openWhatsapp()" title="WhatsApp Chat">
+                    <ion-icon name="logo-whatsapp"></ion-icon>
+                </button>
+            </div>
+        </div>
+    </ion-toolbar>
+</ion-header>

@@ -1,0 +1,71 @@
+<app-header></app-header>
+
+<ion-content class="saved-content">
+    <!-- Page Header -->
+    <div class="saved-header-box">
+        <div class="head-titles">
+            <h1>{{ langService.t('saved.title') }}</h1>
+            <p>{{ langService.t('saved.subtitle') }}</p>
+        </div>
+
+        <!-- Segment Switcher -->
+        <div class="segment-pill-container">
+            <button class="seg-pill" [class.active]="activeSegment() === 'products'"
+                (click)="switchSegment('products')">
+                <ion-icon name="bag-handle-outline"></ion-icon>
+                <span>{{ langService.t('saved.productsTab') }}</span>
+                <span class="count-tag">{{ savedService.savedProducts().length }}</span>
+            </button>
+
+            <button class="seg-pill" [class.active]="activeSegment() === 'services'"
+                (click)="switchSegment('services')">
+                <ion-icon name="construct-outline"></ion-icon>
+                <span>{{ langService.t('saved.servicesTab') }}</span>
+                <span class="count-tag">{{ savedService.savedServices().length }}</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Tab 1: Saved Products Grid -->
+    <div class="saved-body" *ngIf="activeSegment() === 'products'">
+        <div class="products-grid" *ngIf="savedService.savedProducts().length > 0">
+            <app-product-card *ngFor="let prod of savedService.savedProducts()" [product]="prod"
+                (viewDetails)="openProductModal($event)">
+            </app-product-card>
+        </div>
+
+        <!-- Empty Products State -->
+        <div class="empty-state-card animate-fade-in" *ngIf="savedService.savedProducts().length === 0">
+            <div class="empty-icon-wrapper">
+                <ion-icon name="heart-outline"></ion-icon>
+            </div>
+            <h3>{{ langService.t('saved.emptyTitle') }}</h3>
+            <p>{{ langService.t('saved.emptySub') }}</p>
+            <button class="browse-cta-btn" (click)="navigateToStore()">
+                <span>{{ langService.t('saved.exploreProductsBtn') }}</span>
+                <ion-icon name="arrow-forward-outline"></ion-icon>
+            </button>
+        </div>
+    </div>
+
+    <!-- Tab 2: Saved Services Grid -->
+    <div class="saved-body" *ngIf="activeSegment() === 'services'">
+        <div class="services-list" *ngIf="savedService.savedServices().length > 0">
+            <app-service-card *ngFor="let srv of savedService.savedServices()" [serviceItem]="srv">
+            </app-service-card>
+        </div>
+
+        <!-- Empty Services State -->
+        <div class="empty-state-card animate-fade-in" *ngIf="savedService.savedServices().length === 0">
+            <div class="empty-icon-wrapper">
+                <ion-icon name="heart-outline"></ion-icon>
+            </div>
+            <h3>{{ langService.t('saved.emptyTitle') }}</h3>
+            <p>{{ langService.t('saved.emptySub') }}</p>
+            <button class="browse-cta-btn" (click)="navigateToServices()">
+                <span>{{ langService.t('saved.exploreServicesBtn') }}</span>
+                <ion-icon name="arrow-forward-outline"></ion-icon>
+            </button>
+        </div>
+    </div>
+</ion-content>
