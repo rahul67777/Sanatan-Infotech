@@ -2,7 +2,7 @@ import { Component, OnInit, inject, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { IonContent, IonIcon, ModalController } from '@ionic/angular';
+import { IonContent, IonHeader, IonIcon, ModalController } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import {
     searchOutline,
@@ -29,7 +29,7 @@ export type SortOption = 'default' | 'price-low' | 'price-high' | 'rating';
 @Component({
     selector: 'app-store',
     standalone: true,
-    imports: [CommonModule, FormsModule, IonContent, IonIcon, HeaderComponent, ProductCardComponent],
+    imports: [CommonModule, FormsModule, IonHeader, IonContent, IonIcon, HeaderComponent, ProductCardComponent],
     templateUrl: './store.page.html',
     styleUrls: ['./store.page.scss']
 })

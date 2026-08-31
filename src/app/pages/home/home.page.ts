@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
-import { IonContent, IonIcon, ModalController } from '@ionic/angular';
+import { IonContent, IonHeader, IonIcon, ModalController } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import {
     arrowForwardOutline,
@@ -17,7 +17,9 @@ import {
     ribbonOutline,
     headsetOutline,
     pricetagOutline,
-    checkmarkDoneCircleOutline
+    checkmarkDoneCircleOutline,
+    personCircleOutline,
+    codeSlashOutline
 } from 'ionicons/icons';
 import { HeaderComponent } from '../../shared/components/header/header.component';
 import { ProductCardComponent } from '../../shared/components/product-card/product-card.component';
@@ -34,6 +36,7 @@ import { Product, ProductCategory } from '../../core/models/product.model';
     standalone: true,
     imports: [
         CommonModule,
+        IonHeader,
         IonContent,
         IonIcon,
         HeaderComponent,
@@ -76,7 +79,9 @@ export class HomePage {
             ribbonOutline,
             headsetOutline,
             pricetagOutline,
-            checkmarkDoneCircleOutline
+            checkmarkDoneCircleOutline,
+            personCircleOutline,
+            codeSlashOutline
         });
     }
 

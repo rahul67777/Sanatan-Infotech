@@ -1,0 +1,124 @@
+<ion-header class="ion-no-border">
+    <ion-toolbar class="profile-toolbar">
+        <ion-buttons slot="start">
+            <ion-back-button defaultHref="/home" text="" icon="arrow-back-outline"></ion-back-button>
+        </ion-buttons>
+        <ion-title class="profile-title">User Profile</ion-title>
+        <ion-buttons slot="end">
+            <button class="header-logout-btn" (click)="openLogoutModal()" title="Logout">
+                <ion-icon name="log-out-outline"></ion-icon>
+            </button>
+        </ion-buttons>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content class="profile-content">
+    <div class="profile-wrapper animate-fade-in">
+        <!-- User Info Card -->
+        <div class="user-hero-card">
+            <div class="avatar-ring">
+                <div class="avatar-inner">
+                    <span>R</span>
+                </div>
+                <div class="online-badge" title="Active Session"></div>
+            </div>
+            <h2 class="user-name">{{ user?.name || 'Rahul' }}</h2>
+            <p class="user-email">{{ user?.email || 'rahul@sanatan.com' }}</p>
+            <div class="role-pill">
+                <ion-icon name="code-slash-outline"></ion-icon>
+                <span>{{ user?.role || 'Project Developer' }}</span>
+            </div>
+        </div>
+
+        <!-- Store & Credits Info Card -->
+        <div class="info-card">
+            <div class="info-row">
+                <div class="info-icon owner">
+                    <ion-icon name="person-circle-outline"></ion-icon>
+                </div>
+                <div class="info-text">
+                    <span class="info-label">Business Owner</span>
+                    <strong class="info-val">Raviraj</strong>
+                </div>
+            </div>
+
+            <div class="info-row">
+                <div class="info-icon dev">
+                    <ion-icon name="code-slash-outline"></ion-icon>
+                </div>
+                <div class="info-text">
+                    <span class="info-label">Project Developer</span>
+                    <strong class="info-val">Rahul</strong>
+                </div>
+            </div>
+
+            <div class="info-row">
+                <div class="info-icon store">
+                    <ion-icon name="business-outline"></ion-icon>
+                </div>
+                <div class="info-text">
+                    <span class="info-label">Sanatan Infotech Location</span>
+                    <strong class="info-val">Near Bus Stand, Main Market, Khargone, M.P.</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Navigation Links -->
+        <div class="menu-card">
+            <div class="menu-item" (click)="navigate('/saved')">
+                <div class="menu-left">
+                    <ion-icon name="heart-outline" class="menu-icon saved"></ion-icon>
+                    <span>Saved Favorites</span>
+                </div>
+                <ion-icon name="chevron-forward-outline" class="arrow"></ion-icon>
+            </div>
+
+            <div class="menu-item" (click)="navigate('/store')">
+                <div class="menu-left">
+                    <ion-icon name="storefront-outline" class="menu-icon store"></ion-icon>
+                    <span>Sanatan Tech Store</span>
+                </div>
+                <ion-icon name="chevron-forward-outline" class="arrow"></ion-icon>
+            </div>
+
+            <div class="menu-item" (click)="openSupport()">
+                <div class="menu-left">
+                    <ion-icon name="headset-outline" class="menu-icon support"></ion-icon>
+                    <span>Technical Support Chat</span>
+                </div>
+                <ion-icon name="chevron-forward-outline" class="arrow"></ion-icon>
+            </div>
+        </div>
+
+        <!-- Logout Action Button -->
+        <button class="logout-action-btn" (click)="openLogoutModal()">
+            <ion-icon name="log-out-outline"></ion-icon>
+            <span>Log Out Account</span>
+        </button>
+    </div>
+
+    <!-- Ionic Inbuilt Logout Confirmation Modal -->
+    <ion-modal [isOpen]="isLogoutModalOpen" (didDismiss)="closeLogoutModal()" class="logout-confirm-modal">
+        <ng-template>
+            <div class="logout-modal-card animate-fade-in">
+                <div class="logout-modal-icon">
+                    <ion-icon name="log-out-outline"></ion-icon>
+                </div>
+
+                <h3 class="logout-modal-title">Log Out Account?</h3>
+                <p class="logout-modal-sub">Are you sure you want to log out of Sanatan Infotech? You will need to sign
+                    in again to access inquiries and services.</p>
+
+                <div class="logout-modal-actions">
+                    <button type="button" class="btn-cancel" (click)="closeLogoutModal()">
+                        Cancel
+                    </button>
+                    <button type="button" class="btn-confirm" (click)="confirmLogout()">
+                        <ion-icon name="log-out-outline"></ion-icon>
+                        <span>Log Out</span>
+                    </button>
+                </div>
+            </div>
+        </ng-template>
+    </ion-modal>
+</ion-content>

@@ -1,44 +1,65 @@
-<ion-header class="ion-no-border header-container">
-    <ion-toolbar class="header-toolbar">
-        <div class="brand-bar">
-            <div class="brand-info">
-                <div class="logo-wrapper">
-                    <div class="logo-icon">
-                        <span class="logo-letter">S</span>
-                    </div>
-                    <div class="verify-badge">
-                        <ion-icon name="shield-checkmark-outline"></ion-icon>
-                    </div>
-                </div>
-
-                <div class="brand-text">
-                    <div class="brand-row">
-                        <span class="brand-title">{{ langService.t('brand.name') }}</span>
-                    </div>
-                    <div class="location-tag">
-                        <ion-icon name="location-outline"></ion-icon>
-                        <span>{{ langService.t('brand.location') }}</span>
-                    </div>
+<ion-toolbar class="header-toolbar">
+    <div class="brand-bar">
+        <div class="brand-info" (click)="openProfileOrLogin()">
+            <div class="brand-logo-box">
+                <img src="assets/logo.svg" alt="Sanatan Infotech Logo" class="header-brand-logo" />
+            </div>
+            <div class="brand-sub-info">
+                <div class="location-tag">
+                    <ion-icon name="location"></ion-icon>
+                    <span>Khargone</span>
                 </div>
             </div>
+        </div>
 
-            <div class="header-actions">
-                <!-- Language Switcher Pill -->
-                <button class="lang-toggle-btn" (click)="toggleLang()" title="Switch Language">
-                    <ion-icon name="globe-outline"></ion-icon>
-                    <span class="lang-text">{{ langService.currentLang() === 'en' ? 'हिन्दी' : 'English' }}</span>
+        <div class="header-actions">
+            <!-- Profile / Account Button -->
+            <button class="icon-btn profile-btn" (click)="openProfileOrLogin()"
+                [title]="authService.isLoggedIn() ? 'View Profile' : 'Login'">
+                <ion-icon [name]="authService.isLoggedIn() ? 'person-circle-outline' : 'person-outline'"></ion-icon>
+            </button>
+
+            <!-- Language Switcher Pill -->
+            <button class="lang-toggle-btn" (click)="toggleLang()" aria-label="Switch Language">
+                <ion-icon name="globe-outline"></ion-icon>
+                <span class="lang-text">{{ langService.currentLang() === 'en' ? 'हिन्दी' : 'EN' }}</span>
+            </button>
+
+            <!-- Quick Call Button -->
+            <button class="icon-btn call-btn" (click)="callStore()" aria-label="Call Store">
+                <ion-icon name="call"></ion-icon>
+            </button>
+
+            <!-- Quick WhatsApp Button -->
+            <button class="icon-btn wa-btn" (click)="openWhatsapp()" aria-label="WhatsApp Chat">
+                <ion-icon name="logo-whatsapp"></ion-icon>
+                <span class="online-dot"></span>
+            </button>
+        </div>
+    </div>
+</ion-toolbar>
+
+<!-- Built-in Ionic Logout Confirmation Modal -->
+<ion-modal [isOpen]="isLogoutModalOpen" (didDismiss)="closeLogoutModal()" class="logout-confirm-modal">
+    <ng-template>
+        <div class="logout-modal-card animate-fade-in">
+            <div class="logout-modal-icon">
+                <ion-icon name="log-out-outline"></ion-icon>
+            </div>
+
+            <h3 class="logout-modal-title">Log Out Account?</h3>
+            <p class="logout-modal-sub">Are you sure you want to log out of Sanatan Infotech? You will need to sign in
+                again to access inquiries and services.</p>
+
+            <div class="logout-modal-actions">
+                <button type="button" class="btn-cancel" (click)="closeLogoutModal()">
+                    Cancel
                 </button>
-
-                <!-- Quick Call Button -->
-                <button class="icon-btn call-btn" (click)="callStore()" title="Call Store">
-                    <ion-icon name="call-outline"></ion-icon>
-                </button>
-
-                <!-- Quick WhatsApp Button -->
-                <button class="icon-btn wa-btn" (click)="openWhatsapp()" title="WhatsApp Chat">
-                    <ion-icon name="logo-whatsapp"></ion-icon>
+                <button type="button" class="btn-confirm" (click)="confirmLogout()">
+                    <ion-icon name="log-out-outline"></ion-icon>
+                    <span>Log Out</span>
                 </button>
             </div>
         </div>
-    </ion-toolbar>
-</ion-header>
+    </ng-template>
+</ion-modal>

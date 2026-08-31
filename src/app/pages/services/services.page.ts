@@ -1,6 +1,6 @@
 import { Component, inject, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { IonContent, IonIcon } from '@ionic/angular';
+import { IonContent, IonHeader, IonIcon } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import {
     constructOutline,
@@ -22,7 +22,7 @@ import { EnquiryService } from '../../core/services/enquiry.service';
 @Component({
     selector: 'app-services',
     standalone: true,
-    imports: [CommonModule, IonContent, IonIcon, HeaderComponent, ServiceCardComponent],
+    imports: [CommonModule, IonHeader, IonContent, IonIcon, HeaderComponent, ServiceCardComponent],
     templateUrl: './services.page.html',
     styleUrls: ['./services.page.scss']
 })

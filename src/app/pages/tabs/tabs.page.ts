@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { IonTabs, IonTabBar, IonTabButton, IonIcon, IonLabel, IonRouterOutlet } from '@ionic/angular';
+import { IonTabs, IonTabBar, IonTabButton, IonIcon, IonLabel, IonBadge } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { home, homeOutline, bagHandle, bagHandleOutline, construct, constructOutline, heart, heartOutline } from 'ionicons/icons';
 import { LanguageService } from '../../core/services/language.service';
@@ -18,7 +18,7 @@ import { EnquiryModalComponent } from '../../shared/components/enquiry-modal/enq
         IonTabButton,
         IonIcon,
         IonLabel,
-        IonRouterOutlet,
+        IonBadge,
         EnquiryModalComponent
     ],
     templateUrl: './tabs.page.html',

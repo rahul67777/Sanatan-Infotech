@@ -1,40 +1,26 @@
 <ion-tabs>
-    <ion-router-outlet></ion-router-outlet>
-
     <ion-tab-bar slot="bottom" class="custom-tab-bar">
-        <ion-tab-button tab="home" href="/home" class="nav-tab-btn">
-            <div class="tab-icon-wrapper">
-                <ion-icon name="home-outline" class="inactive-icon"></ion-icon>
-                <ion-icon name="home" class="active-icon"></ion-icon>
-            </div>
+        <ion-tab-button tab="home">
+            <ion-icon name="home-outline"></ion-icon>
             <ion-label>{{ langService.t('nav.home') }}</ion-label>
         </ion-tab-button>
 
-        <ion-tab-button tab="store" href="/store" class="nav-tab-btn">
-            <div class="tab-icon-wrapper">
-                <ion-icon name="bag-handle-outline" class="inactive-icon"></ion-icon>
-                <ion-icon name="bag-handle" class="active-icon"></ion-icon>
-            </div>
+        <ion-tab-button tab="store">
+            <ion-icon name="bag-handle-outline"></ion-icon>
             <ion-label>{{ langService.t('nav.store') }}</ion-label>
         </ion-tab-button>
 
-        <ion-tab-button tab="services" href="/services" class="nav-tab-btn">
-            <div class="tab-icon-wrapper">
-                <ion-icon name="construct-outline" class="inactive-icon"></ion-icon>
-                <ion-icon name="construct" class="active-icon"></ion-icon>
-            </div>
+        <ion-tab-button tab="services">
+            <ion-icon name="construct-outline"></ion-icon>
             <ion-label>{{ langService.t('nav.services') }}</ion-label>
         </ion-tab-button>
 
-        <ion-tab-button tab="saved" href="/saved" class="nav-tab-btn">
-            <div class="tab-icon-wrapper">
-                <ion-icon name="heart-outline" class="inactive-icon"></ion-icon>
-                <ion-icon name="heart" class="active-icon"></ion-icon>
-                <span class="saved-badge" *ngIf="savedService.totalSavedCount() > 0">
-                    {{ savedService.totalSavedCount() }}
-                </span>
-            </div>
+        <ion-tab-button tab="saved">
+            <ion-icon name="heart-outline"></ion-icon>
             <ion-label>{{ langService.t('nav.saved') }}</ion-label>
+            <ion-badge color="danger" *ngIf="savedService.totalSavedCount() > 0">
+                {{ savedService.totalSavedCount() }}
+            </ion-badge>
         </ion-tab-button>
     </ion-tab-bar>
 </ion-tabs>

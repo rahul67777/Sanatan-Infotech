@@ -7,6 +7,7 @@ import {
     IonButtons,
     IonButton,
     IonContent,
+    IonFooter,
     IonIcon,
     ModalController
 } from '@ionic/angular';
@@ -28,6 +29,7 @@ import { EnquiryService } from '../../../core/services/enquiry.service';
         IonButtons,
         IonButton,
         IonContent,
+        IonFooter,
         IonIcon
     ],
     templateUrl: './product-detail-modal.component.html',

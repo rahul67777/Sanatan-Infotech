@@ -3,6 +3,10 @@
     pointer-events: none;
 }
 
+:host(:not(:has(.modal-backdrop))) {
+    display: none !important;
+}
+
 .modal-backdrop {
     pointer-events: auto;
     position: fixed;
@@ -127,6 +131,7 @@
             margin: 0;
             display: -webkit-box;
             -webkit-line-clamp: 1;
+            line-clamp: 1;
             -webkit-box-orient: vertical;
             overflow: hidden;
         }

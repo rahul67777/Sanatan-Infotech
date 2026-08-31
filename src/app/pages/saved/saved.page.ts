@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
-import { IonContent, IonIcon, ModalController } from '@ionic/angular';
+import { IonContent, IonHeader, IonIcon, ModalController } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import {
     heartOutline,
@@ -27,6 +27,7 @@ import { Product } from '../../core/models/product.model';
     standalone: true,
     imports: [
         CommonModule,
+        IonHeader,
         IonContent,
         IonIcon,
         HeaderComponent,

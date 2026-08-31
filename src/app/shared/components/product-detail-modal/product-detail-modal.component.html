@@ -85,15 +85,16 @@
     </div>
 </ion-content>
 
-<!-- Bottom Sticky Action Bar -->
-<div class="sticky-footer-bar">
-    <button class="call-outline-btn" (click)="callStore()">
-        <ion-icon name="call-outline"></ion-icon>
-        <span>{{ langService.t('header.callUs') }}</span>
-    </button>
+<ion-footer class="ion-no-border">
+    <div class="sticky-footer-bar">
+        <button class="call-outline-btn" (click)="callStore()">
+            <ion-icon name="call-outline"></ion-icon>
+            <span>{{ langService.t('header.callUs') }}</span>
+        </button>
 
-    <button class="whatsapp-cta-btn" (click)="openEnquiry()">
-        <ion-icon name="logo-whatsapp"></ion-icon>
-        <span>{{ langService.t('store.quickEnquire') }}</span>
-    </button>
-</div>
+        <button class="whatsapp-cta-btn" (click)="openEnquiry()">
+            <ion-icon name="logo-whatsapp"></ion-icon>
+            <span>{{ langService.t('store.quickEnquire') }}</span>
+        </button>
+    </div>
+</ion-footer>

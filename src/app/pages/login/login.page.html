@@ -1,0 +1,98 @@
+<ion-header class="ion-no-border">
+    <ion-toolbar class="login-toolbar">
+        <ion-buttons slot="start">
+            <ion-back-button defaultHref="/home" text="" icon="arrow-back-outline"></ion-back-button>
+        </ion-buttons>
+        <ion-title class="login-title">Account Login</ion-title>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content class="login-content">
+    <div class="login-wrapper animate-fade-in">
+        <!-- Brand Header -->
+        <div class="login-brand-card">
+            <div class="brand-logo-glow">
+                <img src="assets/logo.svg" alt="Sanatan Infotech Logo" class="login-logo-img" />
+            </div>
+            <h2 class="brand-name">{{ langService.t('brand.name') }}</h2>
+            <p class="brand-tagline">{{ langService.t('brand.tagline') }}</p>
+        </div>
+
+        <!-- Login Form Card -->
+        <div class="premium-card form-card">
+            <h3 class="form-title">Welcome Back</h3>
+            <p class="form-sub">Sign in to access store inquiries, saved products, and service history</p>
+
+            <div *ngIf="errorMessage" class="error-banner animate-fade-in">
+                <ion-icon name="alert-circle-outline"></ion-icon>
+                <span>{{ errorMessage }}</span>
+            </div>
+
+            <div class="input-group">
+                <label class="input-label">
+                    <ion-icon name="mail-outline"></ion-icon>
+                    <span>Email or Mobile Number</span>
+                </label>
+                <div class="custom-input-box">
+                    <input type="text" [(ngModel)]="identifier" placeholder="e.g. 9893000000 or user@example.com"
+                        class="native-input" />
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label class="input-label">
+                    <ion-icon name="lock-closed-outline"></ion-icon>
+                    <span>Password</span>
+                </label>
+                <div class="custom-input-box">
+                    <input [type]="showPassword ? 'text' : 'password'" [(ngModel)]="password"
+                        placeholder="Enter password" class="native-input" />
+                    <button type="button" class="pass-toggle" (click)="showPassword = !showPassword">
+                        <ion-icon [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-options">
+                <label class="remember-me">
+                    <input type="checkbox" [(ngModel)]="rememberMe" />
+                    <span>Remember me</span>
+                </label>
+                <a class="forgot-link" (click)="forgotPassword()">Forgot Password?</a>
+            </div>
+
+            <button class="login-submit-btn" (click)="onLogin()">
+                <ion-icon name="log-in-outline"></ion-icon>
+                <span>Sign In</span>
+            </button>
+
+            <div class="divider">
+                <span>OR</span>
+            </div>
+
+            <button class="otp-login-btn" (click)="onOtpLogin()">
+                <ion-icon name="phone-portrait-outline"></ion-icon>
+                <span>Login with WhatsApp / OTP</span>
+            </button>
+        </div>
+
+        <!-- Credits & Footer Info -->
+        <div class="credits-card">
+            <div class="credit-badge owner-badge">
+                <ion-icon name="person-circle-outline"></ion-icon>
+                <div class="credit-text">
+                    <span class="credit-role">Business Owner</span>
+                    <strong class="credit-name">Raviraj</strong>
+                </div>
+            </div>
+
+            <div class="credit-badge dev-badge">
+                <ion-icon name="code-slash-outline"></ion-icon>
+                <div class="credit-text">
+                    <span class="credit-role">Project Developer</span>
+                    <strong class="credit-name">Rahul</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+</ion-content>

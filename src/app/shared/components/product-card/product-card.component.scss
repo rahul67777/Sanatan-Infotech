@@ -8,18 +8,23 @@
     display: flex;
     flex-direction: column;
     height: 100%;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
 
     /* Opacity feedback avoids transform fighting the scroll gesture. */
     &:active {
-        opacity: 0.96;
+        opacity: 0.94;
+        transform: scale(0.98);
+        transition: transform 0.15s ease;
     }
 
     @media (hover: hover) and (pointer: fine) {
-        transition: box-shadow 0.25s ease, border-color 0.25s ease;
+        transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
 
         &:hover {
             box-shadow: 0 12px 28px -4px rgba(15, 23, 42, 0.12);
             border-color: #cbd5e1;
+            transform: translateY(-2px);
         }
     }
 }
@@ -171,6 +176,7 @@
     line-height: 1.35;
     display: -webkit-box;
     -webkit-line-clamp: 2;
+    line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
     height: 38px;
